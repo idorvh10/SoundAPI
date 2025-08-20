@@ -1,0 +1,277 @@
+/* Recent Searches Styles */
+.recent-searches {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  height: fit-content;
+  min-height: 200px;
+}
+
+/* Header */
+.recent-searches-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.recent-searches-header h2 {
+  font-size: 1.3rem;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.clear-history-button {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border: 2px solid rgba(239, 68, 68, 0.2);
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.clear-history-button:hover {
+  background: #dc2626;
+  color: white;
+  border-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* No History State */
+.no-history {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #666;
+  min-height: 120px;
+}
+
+.no-history p {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #555;
+}
+
+.no-history small {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* Searches List */
+.searches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+/* Search Item */
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: white;
+  border: 2px solid rgba(102, 126, 234, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.search-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.search-item:hover::before {
+  left: 100%;
+}
+
+.search-item:hover {
+  border-color: #667eea;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+  background: rgba(102, 126, 234, 0.02);
+}
+
+.search-icon {
+  font-size: 1rem;
+  color: #667eea;
+  opacity: 0.8;
+}
+
+.search-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: #333;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-indicator {
+  font-size: 1rem;
+  color: #667eea;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.search-item:hover .search-indicator {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* Footer */
+.recent-searches-footer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(102, 126, 234, 0.1);
+  text-align: center;
+}
+
+.recent-searches-footer small {
+  color: #666;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Animation for new search items */
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.search-item {
+  animation: slideInFromRight 0.3s ease;
+}
+
+/* Loading state for searches */
+.searches-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: #666;
+}
+
+.searches-loading::before {
+  content: '🔄';
+  animation: spin 1s linear infinite;
+  margin-right: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .recent-searches {
+    padding: 1rem;
+  }
+  
+  .recent-searches-header {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  
+  .recent-searches-header h2 {
+    font-size: 1.2rem;
+  }
+  
+  .clear-history-button {
+    align-self: flex-end;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem;
+  }
+  
+  .search-item {
+    padding: 0.6rem;
+  }
+  
+  .search-text {
+    font-size: 0.9rem;
+  }
+  
+  .no-history {
+    padding: 1.5rem 1rem;
+    min-height: 100px;
+  }
+}
+
+/* Focus styles for accessibility */
+.search-item:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .search-item {
+    border-color: #333;
+  }
+  
+  .search-item:hover {
+    border-color: #000;
+    background: #f0f0f0;
+  }
+  
+  .search-text {
+    color: #000;
+  }
+  
+  .search-icon,
+  .search-indicator {
+    color: #000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .search-item {
+    animation: none;
+    transition: none;
+  }
+  
+  .search-item::before {
+    display: none;
+  }
+  
+  .search-item:hover {
+    transform: none;
+  }
+  
+  .search-indicator {
+    transition: none;
+  }
+  
+  .search-item:hover .search-indicator {
+    transform: none;
+  }
+}
